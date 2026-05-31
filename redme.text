@@ -1,0 +1,231 @@
+1. What is React?
+React is a JavaScript library used to build user interfaces, especially for web applications.
+ It helps developers create reusable UI components. React makes apps fast by updating only the
+ required parts of the page instead of reloading the entire page.
+Example:
+function App() {
+  return <h1>Hello World</h1>;
+}
+
+
+2. What is a component in React?
+A component is a reusable piece of code that defines how a part of the UI looks and behaves. 
+It helps break the UI into smaller, manageable parts. Components can be reused multiple times
+ in an application.
+Example:
+function Welcome() {
+  return <h2>Welcome User</h2>;
+}
+
+
+3. What is JSX?
+JSX stands for JavaScript XML. It allows you to write HTML-like code inside JavaScript. React uses
+ JSX to describe what the UI should look like. It makes code easier to read and understand.
+Example:
+const element = <h1>Hello</h1>;
+
+
+4. What is the difference between functional and class components?
+Functional components are simple JavaScript functions. Class components use ES6 classes and have 
+more features like lifecycle methods. Nowadays, functional components are preferred because of hooks.
+Example:
+function App() {
+  return <h1>Functional</h1>;
+}
+
+
+5. What are props in React?
+Props (short for properties) are used to pass data from one component to another. They are read-only
+ and cannot be changed inside the component receiving them.
+Example:
+function Greeting(props) {
+  return <h1>Hello {props.name}</h1>;
+}
+
+
+6. What is state in React?
+State is used to store data that can change over time. When state updates, React re-renders the 
+component. It is managed inside the component.
+Example:
+const [count, setCount] = useState(0);
+
+
+7. What is useState hook?
+useState is a React hook used to manage state in functional components. It returns a state value
+ and a function to update it.
+Example:
+const [name, setName] = useState("John");
+
+
+8. What is useEffect hook?
+useEffect is used to perform side effects like API calls, timers, or DOM updates. It runs after 
+the component renders.
+Example:
+useEffect(() => {
+  console.log("Component Mounted");
+}, []);
+
+
+9. What is virtual DOM?
+Virtual DOM is a lightweight copy of the real DOM. React uses it to improve performance by 
+updating only changed parts instead of the whole page.
+Example:
+When state changes, React compares virtual DOM with real DOM and updates only differences.
+
+
+10. What is key in React lists?
+A key is a unique identifier used in lists to help React track changes efficiently. It improves
+ performance and avoids unnecessary re-rendering.
+Example:
+items.map(item => <li key={item.id}>{item.name}</li>);
+
+
+11. What is event handling in React?
+Event handling in React is similar to JavaScript but uses camelCase (like onClick) and functions.
+ You pass a function as an event handler instead of a string. React automatically handles
+  cross-browser compatibility, so events work consistently across different browsers.
+Example:
+function Button() {
+  function handleClick() {
+    alert("Button clicked");
+  }
+
+  return <button onClick={handleClick}>Click Me</button>;
+}
+
+
+12. What is conditional rendering?
+Conditional rendering means showing different UI based on conditions (like if-else). React allows
+ you to render elements depending on state or props. This helps create dynamic interfaces, like
+  showing login/logout buttons based on user status.
+Example:
+function App() {
+  const isLoggedIn = true;
+
+  return (
+    <div>
+      {isLoggedIn ? <h1>Welcome</h1> : <h1>Please Login</h1>}
+    </div>
+  );
+}
+
+
+13. How do you render lists in React?
+Lists are rendered using JavaScript’s map() function. Each item in the list should have a unique key
+ so React can track changes efficiently and update only necessary elements instead of re-rendering
+  the entire list.
+Example:
+const users = ["Aman", "Rahul", "Priya"];
+
+function App() {
+  return (
+    <ul>
+      {users.map((user, index) => (
+        <li key={index}>{user}</li>
+      ))}
+    </ul>
+  );
+}
+
+
+14. What are controlled components?
+Controlled components are form elements where React controls the input value using state.
+ The input value is stored in state and updated using onChange. This makes form data predictable 
+ and easy to validate or manipulate.
+Example:
+function Form() {
+  const [name, setName] = useState("");
+
+  return (
+    <input 
+      value={name} 
+      onChange={(e) => setName(e.target.value)} 
+    />
+  );
+}
+
+
+15. What are uncontrolled components?
+Uncontrolled components store form data directly in the DOM instead of React state. You use useRef 
+to access the value. They are simpler but less flexible compared to controlled components.
+Example:
+function Form() {
+  const inputRef = useRef();
+
+  function handleSubmit() {
+    alert(inputRef.current.value);
+  }
+
+  return <input ref={inputRef} />;
+}
+
+
+16. What is React Fragment?
+React Fragment is used to group multiple elements without adding extra nodes to the DOM. It helps 
+keep the HTML structure clean and avoids unnecessary <div> elements.
+Example:
+function App() {
+  return (
+    <>
+      <h1>Title</h1>
+      <p>Description</p>
+    </>
+  );
+}
+
+
+17. What is lifting state up?
+Lifting state up means moving shared state to a common parent component so multiple child components
+ can access and update it. This helps maintain a single source of truth and keeps data consistent.
+Example:
+function Parent() {
+  const [data, setData] = useState("");
+
+  return (
+    <>
+      <Child1 setData={setData} />
+      <Child2 data={data} />
+    </>
+  );
+}
+
+
+18. What is prop drilling?
+Prop drilling is passing data from parent to child through multiple layers of components. It can make 
+code messy and hard to maintain. To avoid it, developers use Context API or state management libraries.
+Example:
+<Parent>
+  <Child>
+    <GrandChild data={data} />
+  </Child>
+</Parent>
+
+
+19. What is Context API?
+Context API is used to share data globally without passing props manually through every component.
+ It is useful for themes, authentication, or user data.
+Example:
+const MyContext = createContext();
+
+function App() {
+  return (
+    <MyContext.Provider value="Hello">
+      <Child />
+    </MyContext.Provider>
+  );
+}
+
+
+20. What is useRef hook?
+useRef is used to access DOM elements directly or store mutable values that do not cause re-renders.
+ It is often used for focusing inputs or storing previous values.
+Example:
+function App() {
+  const inputRef = useRef();
+
+  function focusInput() {
+    inputRef.current.focus();
+  }
+
+  return <input ref={inputRef} />;
+}
